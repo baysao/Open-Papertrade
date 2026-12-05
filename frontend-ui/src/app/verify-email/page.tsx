@@ -39,13 +39,13 @@ function VerifyEmailContent() {
       <div className="flex flex-col items-center gap-6 max-w-[400px] text-center px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3.5 hover:opacity-80 transition-opacity mb-4">
-          <img src="/logo.png" alt="Open Papertrade" width={40} height={40} />
+          <img src="/logo.png" alt="Học Giao Dịch" width={40} height={40} />
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-lg tracking-[4px] text-[var(--text-primary)]">
-              OPEN
+              HỌC
             </span>
             <span className="font-mono text-lg font-bold tracking-[4px] text-[var(--accent-primary)]">
-              PAPERTRADE
+              GIAO DỊCH
             </span>
           </div>
         </Link>

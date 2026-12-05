@@ -90,13 +90,13 @@ export default function Sidebar() {
     <aside className="w-[260px] h-full bg-[var(--bg-sidebar)] flex flex-col py-6 px-5 border-l-[3px] border-l-[var(--accent-primary)] overflow-hidden">
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0">
-        <img src="/logo.png" alt="Open Papertrade" width={32} height={32} className="shrink-0" />
+        <img src="/logo.png" alt="Học Giao Dịch" width={32} height={32} className="shrink-0" />
         <div className="flex items-center gap-1">
           <span className="font-mono text-sm tracking-[1px] text-[var(--text-primary)]">
-            OPEN
+            HỌC
           </span>
           <span className="font-mono text-sm font-bold tracking-[1px] text-[var(--accent-primary)]">
-            PAPERTRADE
+            GIAO DỊCH
           </span>
         </div>
       </Link>

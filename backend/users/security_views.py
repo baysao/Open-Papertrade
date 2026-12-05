@@ -190,7 +190,7 @@ class TwoFactorSetupView(APIView):
         totp = pyotp.TOTP(secret)
         provisioning_uri = totp.provisioning_uri(
             name=user.email,
-            issuer_name='Open Papertrade'
+            issuer_name='Học Giao Dịch'
         )
 
         # Generate QR code as base64 PNG

@@ -44,10 +44,10 @@ export default function MaintenancePage() {
           <img src="/logo.png" alt={APP_CONFIG.name} width={40} height={40} />
           <div className="flex items-center gap-1.5">
             <span className="font-mono text-lg tracking-[4px] text-[var(--text-primary)]">
-              OPEN
+              HỌC
             </span>
             <span className="font-mono text-lg font-bold tracking-[4px] text-[var(--accent-primary)]">
-              PAPERTRADE
+              GIAO DỊCH
             </span>
           </div>
         </div>

@@ -3,7 +3,7 @@
 
 export const APP_CONFIG = {
   // App name - displayed in sidebar logo and page titles
-  name: "Open Papertrade",
+  name: "Học Giao Dịch",
 
   // App tagline
   tagline: "Paper Trading Simulator",

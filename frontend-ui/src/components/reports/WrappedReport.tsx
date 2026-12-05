@@ -60,8 +60,8 @@ export default function WrappedReport({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", height: 32 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, height: 22 }}>
             <img src="/logo.png" alt="" width={22} height={22} style={{ display: "block" }} />
-            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: 4, color: "white", lineHeight: "22px" }}>OPEN</span>
-            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: 4, color: S.accent, lineHeight: "22px" }}>PAPERTRADE</span>
+            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: 4, color: "white", lineHeight: "22px" }}>HỌC</span>
+            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: 4, color: S.accent, lineHeight: "22px" }}>GIAO DỊCH</span>
           </div>
           <div style={{ borderRadius: 24, padding: "10px 20px", background: "linear-gradient(90deg, rgba(255,92,0,0.9) 0%, rgba(255,138,76,0.9) 100%)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>
             <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, color: "white", lineHeight: "14px" }}>{year} WRAPPED</span>
@@ -133,13 +133,13 @@ export default function WrappedReport({
             <span style={{ fontSize: 14, fontWeight: 600, color: "white", lineHeight: "18px" }}>Share Your Wrapped</span>
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: 12, height: 16 }}>
-            <span style={{ fontSize: 13, color: S.accent, lineHeight: "16px" }}>#OpenPaperTrade</span>
+            <span style={{ fontSize: 13, color: S.accent, lineHeight: "16px" }}>#HocGiaoDich</span>
             <div style={{ width: 4, height: 4, borderRadius: 2, background: "#3A3A40" }} />
             <span style={{ fontSize: 13, color: S.purple, lineHeight: "16px" }}>#{year}Wrapped</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, height: 14 }}>
             <img src="/logo.png" alt="" width={14} height={14} style={{ display: "block" }} />
-            <span style={{ fontSize: 12, color: S.dimmed, fontFamily: S.inter, lineHeight: "14px" }}>Open Papertrade</span>
+            <span style={{ fontSize: 12, color: S.dimmed, fontFamily: S.inter, lineHeight: "14px" }}>Học Giao Dịch</span>
           </div>
         </div>
       </div>

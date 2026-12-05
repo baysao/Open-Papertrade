@@ -70,8 +70,8 @@ export default function WeeklyReport({
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, height: 20 }}>
             <img src="/logo.png" alt="" width={20} height={20} style={{ display: "block" }} />
-            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 3, color: S.dark, lineHeight: "20px" }}>OPEN</span>
-            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 3, color: S.dark, lineHeight: "20px" }}>PAPERTRADE</span>
+            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 3, color: S.dark, lineHeight: "20px" }}>HỌC</span>
+            <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 3, color: S.dark, lineHeight: "20px" }}>GIAO DỊCH</span>
           </div>
           <div style={{ display: "inline-block", alignSelf: "flex-start", borderRadius: 20, padding: "8px 16px", background: "#0A0A0B20" }}>
             <span style={{ fontSize: 11, letterSpacing: 2, color: S.dark, lineHeight: "14px" }}>{dateRange}</span>
@@ -107,7 +107,7 @@ export default function WeeklyReport({
               <span style={{ fontSize: 11, color: "#0A0A0B60", fontFamily: S.inter, lineHeight: "14px" }}>this week</span>
             </div>
           </div>
-          <span style={{ fontSize: 12, letterSpacing: 1, color: "#0A0A0B80", lineHeight: "16px" }}>#OpenPaperTrade</span>
+          <span style={{ fontSize: 12, letterSpacing: 1, color: "#0A0A0B80", lineHeight: "16px" }}>#HocGiaoDich</span>
         </div>
       </div>
 
@@ -171,7 +171,7 @@ export default function WeeklyReport({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", height: 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, height: 14 }}>
             <img src="/logo.png" alt="" width={14} height={14} style={{ display: "block" }} />
-            <span style={{ fontSize: 11, color: S.dimmed, fontFamily: S.inter, lineHeight: "14px" }}>Open Papertrade</span>
+            <span style={{ fontSize: 11, color: S.dimmed, fontFamily: S.inter, lineHeight: "14px" }}>Học Giao Dịch</span>
           </div>
           <span style={{ fontSize: 11, color: S.dimmed, fontFamily: S.inter, lineHeight: "14px" }}>Generated {generatedDate}</span>
         </div>

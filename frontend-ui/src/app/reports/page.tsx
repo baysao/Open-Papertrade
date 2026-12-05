@@ -171,7 +171,7 @@ export default function ReportsPage() {
       } catch { /* clipboard may not be available */ }
 
       const text = encodeURIComponent(
-        `Check out my ${activeTab} trading report! #OpenPaperTrade`
+        `Check out my ${activeTab} trading report! #HocGiaoDich`
       );
 
       switch (platform) {

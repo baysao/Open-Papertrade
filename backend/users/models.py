@@ -36,7 +36,7 @@ class SiteSettings(models.Model):
     smtp_use_tls = models.BooleanField(default=True, help_text='Use TLS encryption (recommended for port 587)')
     smtp_use_ssl = models.BooleanField(default=False, help_text='Use SSL encryption (for port 465)')
     smtp_from_email = models.EmailField(blank=True, default='', help_text='From address for outgoing emails')
-    smtp_from_name = models.CharField(max_length=100, blank=True, default='Open Papertrade')
+    smtp_from_name = models.CharField(max_length=100, blank=True, default='Học Giao Dịch')
 
     # Maintenance mode
     maintenance_mode = models.BooleanField(

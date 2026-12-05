@@ -94,17 +94,17 @@ def send_test_email(to_email):
     if not settings.smtp_host or not settings.smtp_from_email:
         return False, 'SMTP settings are not configured. Please set SMTP host and from email.'
 
-    subject = 'Open Papertrade - Test Email'
+    subject = 'Học Giao Dịch - Test Email'
     html_body = '''
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
         <h2 style="color: #FF5C00; margin: 0 0 16px 0;">SMTP Configuration Working</h2>
         <p style="color: #333; font-size: 15px; line-height: 1.6;">
-            This is a test email from <strong>Open Papertrade</strong>.
+            This is a test email from <strong>Học Giao Dịch</strong>.
             If you received this, your SMTP settings are configured correctly.
         </p>
     </div>
     '''
-    text_body = 'SMTP Configuration Working\n\nThis is a test email from Open Papertrade. If you received this, your SMTP settings are configured correctly.'
+    text_body = 'SMTP Configuration Working\n\nThis is a test email from Học Giao Dịch. If you received this, your SMTP settings are configured correctly.'
 
     try:
         msg = _build_email(
@@ -144,7 +144,7 @@ def send_verification_email(user):
 
     verify_url = f'{settings.frontend_url}/verify-email?token={token}'
 
-    subject = 'Verify your email - Open Papertrade'
+    subject = 'Verify your email - Học Giao Dịch'
     html_body = verification_email_html(user.name, verify_url)
     text_body = verification_email_text(user.name, verify_url)
 
@@ -158,7 +158,7 @@ def send_password_reset_email(user, reset_url):
     """
     from .email_templates import password_reset_email_html, password_reset_email_text
 
-    subject = 'Reset your password - Open Papertrade'
+    subject = 'Reset your password - Học Giao Dịch'
     html_body = password_reset_email_html(user.name, reset_url)
     text_body = password_reset_email_text(user.name, reset_url)
 

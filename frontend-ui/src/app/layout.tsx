@@ -8,7 +8,7 @@ import { APP_CONFIG } from "@/config/app";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `Open Papertrade - Trading Dashboard`,
+  title: `Học Giao Dịch - Trading Dashboard`,
   description: APP_CONFIG.tagline,
 };
 

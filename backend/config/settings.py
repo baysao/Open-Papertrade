@@ -196,8 +196,8 @@ from django.templatetags.static import static
 from django.urls import reverse_lazy
 
 UNFOLD = {
-    "SITE_TITLE": "Open Papertrade",
-    "SITE_HEADER": "Open Papertrade",
+    "SITE_TITLE": "Học Giao Dịch",
+    "SITE_HEADER": "Học Giao Dịch",
     "SITE_LOGO": lambda request: "/static/img/logo.png",
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": False,

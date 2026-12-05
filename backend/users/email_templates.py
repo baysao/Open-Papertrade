@@ -23,7 +23,7 @@ def _base_layout(content: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Open Papertrade</title>
+<title>Học Giao Dịch</title>
 </head>
 <body style="margin:0;padding:0;background-color:#0A0A0B;-webkit-font-smoothing:antialiased;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#0A0A0B;">
@@ -43,8 +43,8 @@ def _header() -> str:
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
 <tr>
 <td style="vertical-align:middle;"><div style="width:8px;height:8px;background-color:#FF5C00;border-radius:50%;"></div></td>
-<td style="padding-left:10px;font-family:'DM Mono',monospace;font-size:16px;letter-spacing:3px;color:#FFFFFF;">OPEN</td>
-<td style="padding-left:10px;font-family:'DM Mono',monospace;font-size:16px;font-weight:700;letter-spacing:3px;color:#FF5C00;">PAPERTRADE</td>
+<td style="padding-left:10px;font-family:'DM Mono',monospace;font-size:16px;letter-spacing:3px;color:#FFFFFF;">HỌC</td>
+<td style="padding-left:10px;font-family:'DM Mono',monospace;font-size:16px;font-weight:700;letter-spacing:3px;color:#FF5C00;">GIAO DỊCH</td>
 </tr>
 </table>
 </td></tr>'''
@@ -65,7 +65,7 @@ Didn&#8217;t request this email? You can safely ignore it.
 Help Center &nbsp;&bull;&nbsp; Privacy Policy &nbsp;&bull;&nbsp; Terms of Service
 </p>
 <p style="margin:0;font-family:'DM Mono',monospace;font-size:10px;color:#3A3A40;">
-&copy; 2026 Open Papertrade. All rights reserved.
+&copy; 2026 Học Giao Dịch. All rights reserved.
 </p>
 </td></tr>'''
 
@@ -121,7 +121,7 @@ Verify Your Email
 
 <!-- Subtext -->
 <p style="margin:0 0 32px 0;font-family:'DM Mono',monospace;font-size:14px;line-height:1.6;color:#8E8E93;max-width:440px;display:inline-block;">
-Thanks for signing up for Open Papertrade! Please verify your email address to activate your account and start paper trading.
+Thanks for signing up for Học Giao Dịch! Please verify your email address to activate your account and start paper trading.
 </p>
 
 <!-- CTA Button -->
@@ -140,7 +140,7 @@ Thanks for signing up for Open Papertrade! Please verify your email address to a
 
     features_section = '''<tr><td style="background-color:#111113;padding:32px 40px;">
 <p style="margin:0 0 24px 0;font-family:'DM Mono',monospace;font-size:14px;font-weight:600;letter-spacing:1px;color:#FFFFFF;">
-What you can do with Open Papertrade:
+What you can do with Học Giao Dịch:
 </p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr><td style="padding:0 0 16px 0;">
@@ -173,11 +173,11 @@ What you can do with Open Papertrade:
 
 
 def verification_email_text(user_name: str, verify_url: str) -> str:
-    return f'''OPEN PAPERTRADE
+    return f'''HỌC GIAO DỊCH
 
 Verify Your Email
 
-Thanks for signing up for Open Papertrade! Please verify your email address to activate your account and start paper trading.
+Thanks for signing up for Học Giao Dịch! Please verify your email address to activate your account and start paper trading.
 
 Verify here: {verify_url}
 
@@ -185,7 +185,7 @@ This link expires in 24 hours.
 
 ---
 
-What you can do with Open Papertrade:
+What you can do with Học Giao Dịch:
 - Practice trading with $100,000 virtual cash
 - Track real-time market data and performance
 - Learn strategies risk-free before real investing
@@ -194,7 +194,7 @@ What you can do with Open Papertrade:
 ---
 
 Didn't request this email? You can safely ignore it.
-© 2026 Open Papertrade. All rights reserved.
+© 2026 Học Giao Dịch. All rights reserved.
 '''
 
 
@@ -219,7 +219,7 @@ Reset Your Password
 
 <!-- Subtext -->
 <p style="margin:0 0 32px 0;font-family:'DM Mono',monospace;font-size:14px;line-height:1.6;color:#8E8E93;max-width:440px;display:inline-block;">
-We received a request to reset the password for your Open Papertrade account. Click the button below to create a new password.
+We received a request to reset the password for your Học Giao Dịch account. Click the button below to create a new password.
 </p>
 
 <!-- CTA Button -->
@@ -267,7 +267,7 @@ Need help? Contact our support team anytime.
 Help Center &nbsp;&bull;&nbsp; Privacy Policy &nbsp;&bull;&nbsp; Terms of Service
 </p>
 <p style="margin:0;font-family:'DM Mono',monospace;font-size:10px;color:#3A3A40;">
-&copy; 2026 Open Papertrade. All rights reserved.
+&copy; 2026 Học Giao Dịch. All rights reserved.
 </p>
 </td></tr>'''
 
@@ -282,11 +282,11 @@ Help Center &nbsp;&bull;&nbsp; Privacy Policy &nbsp;&bull;&nbsp; Terms of Servic
 
 
 def password_reset_email_text(user_name: str, reset_url: str) -> str:
-    return f'''OPEN PAPERTRADE
+    return f'''HỌC GIAO DỊCH
 
 Reset Your Password
 
-We received a request to reset the password for your Open Papertrade account. Click the link below to create a new password.
+We received a request to reset the password for your Học Giao Dịch account. Click the link below to create a new password.
 
 Reset here: {reset_url}
 
@@ -302,5 +302,5 @@ Security Notice:
 ---
 
 Need help? Contact our support team anytime.
-© 2026 Open Papertrade. All rights reserved.
+© 2026 Học Giao Dịch. All rights reserved.
 '''
