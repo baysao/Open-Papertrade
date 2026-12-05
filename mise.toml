@@ -1,0 +1,109 @@
+# Open-Papertrade dev setup on this host (mise: tools, env, tasks).
+# First run:  mise trust && mise install && mise run setup
+# Then:       mise run dev   (backend 127.0.0.1:8000 + frontend 127.0.0.1:3000, localhost only;
+#                             reach them with: ssh -L 3000:127.0.0.1:3000 -L 8000:127.0.0.1:8000 <host>)
+min_version = "2026.1.0"
+redactions = ["*_KEY", "*_SECRET", "*_TOKEN", "*_PASSWORD", "DATABASE_URL"]
+
+[tools]
+python = "3.13"     # backend/.python-version says 3.13.1; 3.13.1 has no attestations, latest 3.13.x does
+node = "22"         # Next 16 needs >= 20.9
+
+[env]
+PROJECT_ROOT = "{{ config_root }}"
+# mise creates and activates the backend venv (replaces `python -m venv` + `source activate`).
+_.python.venv = { path = "{{ config_root }}/backend/.venv", create = true }
+
+[tasks.setup]
+description = "One-time setup: pip deps, .env files, migrate, npm install"
+run = [
+  "mise run backend:install",
+  "mise run env:init",
+  "mise run backend:migrate",
+  "mise run frontend:install",
+]
+
+[tasks."backend:install"]
+description = "pip install backend requirements (CPU-only torch: this host has no GPU)"
+dir = "{{ config_root }}/backend"
+run = '''
+pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+'''
+
+[tasks."env:init"]
+description = "Create backend/.env and frontend-ui/.env.local from the examples (never overwrites)"
+run = '''
+cd "{{ config_root }}"
+if [ ! -f backend/.env ]; then
+  cp backend/.env.example backend/.env
+  key="$(python -c 'import secrets;print(secrets.token_urlsafe(50))')"
+  sed -i "s|^SECRET_KEY=.*|SECRET_KEY=$key|; s|^FINNHUB_API_KEY=.*|FINNHUB_API_KEY=|" backend/.env
+  echo "created backend/.env (edit API keys there)"
+fi
+[ -f frontend-ui/.env.local ] || { cp frontend-ui/.env.example frontend-ui/.env.local; echo "created frontend-ui/.env.local"; }
+'''
+
+[tasks."backend:migrate"]
+description = "Apply Django migrations"
+dir = "{{ config_root }}/backend"
+run = "python manage.py migrate"
+
+[tasks."frontend:install"]
+description = "npm ci for the frontend"
+dir = "{{ config_root }}/frontend-ui"
+run = "npm ci"
+
+[tasks.backend]
+description = "Django dev server on 127.0.0.1:8000"
+dir = "{{ config_root }}/backend"
+run = "python manage.py runserver 127.0.0.1:8000"
+
+[tasks.frontend]
+description = "Next dev server on 127.0.0.1:3000"
+dir = "{{ config_root }}/frontend-ui"
+run = "npm run dev -- -H 127.0.0.1 -p 3000"
+
+[tasks.dev]
+description = "Run backend and frontend together"
+depends = ["backend", "frontend"]
+
+# ---- Production service (pitchfork daemons papertrade-api / papertrade-web in /app/pitchfork.toml;
+#      Caddy: api-hoc.giaodich.online -> 8000, hoc.giaodich.online -> 3000) ----
+[tasks."prod:build"]
+description = "Production build: gunicorn, migrate, collectstatic, next build"
+env = { DJANGO_SETTINGS_MODULE = "config.settings_host" }
+run = '''
+cd "{{ config_root }}/backend"
+pip install -q "gunicorn==23.0.0"
+python manage.py migrate --noinput
+python manage.py collectstatic --noinput -v 0
+cd "{{ config_root }}/frontend-ui"
+npm ci --no-audit --no-fund
+npm run build
+'''
+
+[tasks."serve:api"]
+description = "gunicorn on 127.0.0.1:8000 (DEBUG=False, settings_host)"
+dir = "{{ config_root }}/backend"
+env = { DJANGO_SETTINGS_MODULE = "config.settings_host" }
+run = "exec gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --timeout 120 --access-logfile -"
+
+[tasks."serve:web"]
+description = "next start on 127.0.0.1:3000"
+dir = "{{ config_root }}/frontend-ui"
+env = { NODE_ENV = "production" }
+run = "exec npx next start -H 127.0.0.1 -p 3000"
+
+[tasks.restart]
+description = "Rebuild and restart both daemons"
+run = "mise run prod:build && cd /app && pitchfork restart papertrade-api papertrade-web"
+
+[tasks.rebrand]
+description = "Apply the Học Giao Dịch rebrand (idempotent; re-run after git pull), then rebuild + restart"
+run = '''
+python "{{ config_root }}/rebrand.py"
+cd "{{ config_root }}/backend" && DJANGO_SETTINGS_MODULE=config.settings_host python -c "import django;django.setup();from users.models import SiteSettings as S;s=S.load();s.smtp_from_name=('Học Giao Dịch' if s.smtp_from_name in ('','Open Papertrade') else s.smtp_from_name);s.save();print('smtp_from_name:',s.smtp_from_name)"
+mise run restart
+'''
